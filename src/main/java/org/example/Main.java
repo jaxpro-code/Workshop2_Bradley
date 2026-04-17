@@ -6,8 +6,8 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
-        Scanner info = new Scanner(System.in);
-        boolean lO = true;
+        Scanner scanner = new Scanner(System.in);
+
 
         // books
         Books[] books = new Books[]{
@@ -36,17 +36,28 @@ public class Main {
         System.out.println("Welcome to the Library!");
 
         //while loop test
-        while(lO){
+        while(true){
             System.out.println(" 1. Show Available Books" +
                     "\n 2. Show Checked Out Books" +
                     "\n 3. Exit"
             );
-            if (info.nextInt() == 1) {
+            int info = scanner.nextInt();
+            if (info == 1) {
+                System.out.println("\nAvailable Books:");
                 for (Books b : books) {
                     System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle());
                     System.out.println();
                     Thread.sleep(100);
                 }
+//                System.out.println("Would you like to check out a Book? \n" + " 1. Yes" + "\n 2. No");
+                //which book
+
+                //ask which book do the call
+                //ask user their name
+            }
+
+            else if(info == 2){
+                System.out.println("\nChecked Out Books");
             }
 
 

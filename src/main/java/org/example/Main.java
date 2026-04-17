@@ -17,8 +17,8 @@ public class Main {
                 new Books(4, "978-0-0627-3634-5", "America Sign Language Dictionary, Third Edition", false, ""),
                 new Books(5, "978-1-4654-7475-9", "Art: The Definitive Visual Guide (DK Definitive Cultural Histories)", false, ""),
                 new Books(6, "978-1-6175-9030-6", "Christopher Columbus and the Afrikan Holocaust: Slavery and the Rise of the European Capitalism", false, ""),
-                new Books(7, "978-1-4424-4130-9", "Dead City", true, ""),
-                new Books(8, "978-1-2507-7301-2", "Ender's Games", true, ""),
+                new Books(7, "978-1-4424-4130-9", "Dead City", false, ""),
+                new Books(8, "978-1-2507-7301-2", "Ender's Games", false, ""),
                 new Books(9, "978-1-4654-8640-0", "Fashion, New Edition: The Definitive Visual Guide (DK Definitive Cultural Histories)", false, ""),
                 new Books(10, "978-0-3163-2793-0", "I Am Malala: How One Girl Stood Up for Education and Changed the World", false, ""),
                 new Books(11, "978-0-4702-4587-3", "Motorcycling for Dummies", false, ""),
@@ -60,13 +60,13 @@ public class Main {
                 int book = scanner.nextInt();
 
                 if (book == 1) {
-                    System.out.println("What is your name? ");
-                    String name = scanner.nextLine();
+                    System.out.println("What Book would you like to check out? ");
+                    int bookID = scanner.nextInt();
 
                     scanner.nextLine();
 
-                    System.out.println("What Book would you like to check out? ");
-                    int bookID = scanner.nextInt();
+                    System.out.println("What is your name? ");
+                    String name = scanner.nextLine();
 
 
                     for (Books b : books) {
@@ -77,16 +77,33 @@ public class Main {
                 }
             }
             else if(info == 2) {
-                    System.out.println("\nChecked out Books:");
+                System.out.println("\nChecked out Books:");
                     for (Books b : books) {
                         if (b.isCheckedout() == true) {
-                            System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle());
+                            System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle() + " /  Checked out to: " + b.getCheckedOutTo());
                             System.out.println();
                             Thread.sleep(100);
                         }
-
-
                     }
+                System.out.println("Would you like to check in a Book? \n" +
+                        " 1.Yes" +
+                        "\n 2.No"
+                );
+                int checkIN = scanner.nextInt();
+
+                if(checkIN == 1){
+                    System.out.println("What Book would you like to check out? ");
+                    int bookID = scanner.nextInt();
+
+                    for (Books b : books) {
+                        if (b.getId() == bookID) {
+                            b.checkIn();
+                        }
+                    }
+                }
+
+
+
             }
             else{
                         System.out.println("Thank you for visiting our Library");

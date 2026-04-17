@@ -39,25 +39,47 @@ public class Main {
         while(true){
             System.out.println(" 1. Show Available Books" +
                     "\n 2. Show Checked Out Books" +
-                    "\n 3. Exit"
-            );
+                    "\n 3. Exit");
+
             int info = scanner.nextInt();
+
             if (info == 1) {
                 System.out.println("\nAvailable Books:");
                 for (Books b : books) {
-                    System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle());
-                    System.out.println();
-                    Thread.sleep(100);
+                    if(b.isCheckedout() == false) {
+                        System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle());
+                        System.out.println();
+                        Thread.sleep(100);
+                    }
                 }
-//                System.out.println("Would you like to check out a Book? \n" + " 1. Yes" + "\n 2. No");
+
+                System.out.println("Would you like to check out a Book? \n" + " 1. Yes" + "\n 2. No");
                 //which book
 
                 //ask which book do the call
                 //ask user their name
+                //use checkout methods
+                //for if b.ischecked out = faluse
             }
 
             else if(info == 2){
-                System.out.println("\nChecked Out Books");
+                System.out.println("what is you name?");
+                String namer = scanner .nextLine();
+
+                System.out.println("What Book would you like to check out? ");
+                int bookID = scanner.nextInt();
+
+
+                for (Books b : books) {
+                    if(b.getId() == bookID) {
+                        b.checkout(namer);
+                    }
+                }
+            }
+
+            else{
+                System.out.println("Thank you for visiting our Library");
+                System.exit(0);
             }
 
 

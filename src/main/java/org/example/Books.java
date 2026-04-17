@@ -9,7 +9,10 @@ public class Books {
     private boolean isCheckedout;
     private String checkedOutTo;
 
-    public Books(int id, String isbn, String title, boolean isCheckedout, String checkedOutTo) {
+
+    //, boolean isCheckedout, String checkedOutTo?/+
+
+    public Books(int id, String isbn, String title) {
         this.id = id;
         this.isbn = isbn;
         this.title = title;
@@ -70,4 +73,8 @@ public class Books {
         this.checkedOutTo = "";
         this.isCheckedout = false;
     }
+
+    // when books print
+    //if b. checked out
+    // print
 }

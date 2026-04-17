@@ -12,7 +12,7 @@ public class Books {
 
     //, boolean isCheckedout, String checkedOutTo?/+
 
-    public Books(int id, String isbn, String title) {
+    public Books(int id, String isbn, String title, boolean isCheckedout, String checkedOutTo) {
         this.id = id;
         this.isbn = isbn;
         this.title = title;
@@ -77,4 +77,6 @@ public class Books {
     // when books print
     //if b. checked out
     // print
+
+    //when 1 is inpted
 }

@@ -46,41 +46,53 @@ public class Main {
             if (info == 1) {
                 System.out.println("\nAvailable Books:");
                 for (Books b : books) {
-                    if(b.isCheckedout() == false) {
+                    if (b.isCheckedout() == false) {
                         System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle());
                         System.out.println();
                         Thread.sleep(100);
                     }
                 }
 
-                System.out.println("Would you like to check out a Book? \n" + " 1. Yes" + "\n 2. No");
-                //which book
+                System.out.println("Would you like to check out a Book? \n" +
+                        " 1. Yes" +
+                        "\n 2. No");
 
-                //ask which book do the call
-                //ask user their name
-                //use checkout methods
-                //for if b.ischecked out = faluse
-            }
+                int book = scanner.nextInt();
 
-            else if(info == 2){
-                System.out.println("what is you name?");
-                String namer = scanner .nextLine();
+                if (book == 1) {
+                    System.out.println("What is your name? ");
+                    String name = scanner.nextLine();
 
-                System.out.println("What Book would you like to check out? ");
-                int bookID = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("What Book would you like to check out? ");
+                    int bookID = scanner.nextInt();
 
 
-                for (Books b : books) {
-                    if(b.getId() == bookID) {
-                        b.checkout(namer);
+                    for (Books b : books) {
+                        if (b.getId() == bookID) {
+                            b.checkout(name);
+                        }
                     }
                 }
             }
+            else if(info == 2) {
+                    System.out.println("\nChecked out Books:");
+                    for (Books b : books) {
+                        if (b.isCheckedout() == true) {
+                            System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle());
+                            System.out.println();
+                            Thread.sleep(100);
+                        }
 
-            else{
-                System.out.println("Thank you for visiting our Library");
-                System.exit(0);
+
+                    }
             }
+            else{
+                        System.out.println("Thank you for visiting our Library");
+                        System.exit(0);
+                    }
+
 
 
 

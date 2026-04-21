@@ -63,11 +63,15 @@ public class Books {
 
 
     // when a book is checked out
-    public void checkout(String name){
-        this.checkedOutTo = name;
-        this.isCheckedout = true;
+    //THIS METHOD I CHANGED BASED ON XIOMARA'S HELP/ CODE
+    public void checkOut(String name) {
+        if (!isCheckedout) {
+            isCheckedout = true;
+            checkedOutTo = name;
+        } else {
+            System.out.println("Book is already checked out.");
+        }
     }
-
     //when book is checked in
     public void checkIn(){
         this.checkedOutTo = "";

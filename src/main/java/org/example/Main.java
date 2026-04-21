@@ -46,7 +46,7 @@ public class Main {
             if (info == 1) {
                 System.out.println("\nAvailable Books:");
                 for (Books b : books) {
-                    if (b.isCheckedout() == false) {
+                    if (!b.isCheckedout()) {
                         System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle());
                         System.out.println();
                         Thread.sleep(100);
@@ -71,7 +71,7 @@ public class Main {
 
                     for (Books b : books) {
                         if (b.getId() == bookID) {
-                            b.checkout(name);
+                            b.checkOut(name);
                         }
                     }
                 }
@@ -79,7 +79,7 @@ public class Main {
             else if(info == 2) {
                 System.out.println("\nChecked out Books:");
                     for (Books b : books) {
-                        if (b.isCheckedout() == true) {
+                        if (b.isCheckedout()) {
                             System.out.print(b.getId() + " " + "ISBN: " + b.getIsbn() + " " + "Title: " + b.getTitle() + " /  Checked out to: " + b.getCheckedOutTo());
                             System.out.println();
                             Thread.sleep(100);
@@ -89,10 +89,11 @@ public class Main {
                         " 1.Yes" +
                         "\n 2.No"
                 );
+
                 int checkIN = scanner.nextInt();
 
                 if(checkIN == 1){
-                    System.out.println("What Book would you like to check out? ");
+                    System.out.println("What Book would you like to check in? ");
                     int bookID = scanner.nextInt();
 
                     for (Books b : books) {
@@ -101,14 +102,11 @@ public class Main {
                         }
                     }
                 }
-
-
-
             }
             else{
-                        System.out.println("Thank you for visiting our Library");
-                        System.exit(0);
-                    }
+                System.out.println("Thank you for visiting our Library");
+                System.exit(0);
+            }
 
 
 
